@@ -1,0 +1,16 @@
+# 💧 Hydration Monitor — dependências
+
+# Visão computacional base
+opencv-python>=4.9.0
+
+# Detecção de pose (esqueleto humano)
+mediapipe>=0.10.0
+
+# Detecção de objetos (garrafa/copo) — opcional mas recomendado
+ultralytics>=8.2.0   # YOLOv8
+
+# Relatorios e graficos dos experimentos
+matplotlib>=3.8.0
+
+# Utilitários (já incluídos no Python padrão):
+# json, math, time, datetime, pathlib, argparse, threading
