@@ -63,7 +63,7 @@ class MediaPipePoseTracker:
         self.holistic = None
         self.landmarker = None
         self.timestamp_ms = 0
-        self.model_path = Path("pose_landmarker_heavy.task")
+        self.model_path = Path("models/pose_landmarker_heavy.task")
 
         if hasattr(mp, "solutions") and hasattr(mp.solutions, "holistic"):
             self.backend = "holistic"
@@ -85,7 +85,7 @@ class MediaPipePoseTracker:
         if not self.model_path.exists():
             raise FileNotFoundError(
                 f"MediaPipe Tasks model not found: {self.model_path}. "
-                "Keep pose_landmarker_heavy.task in the project root or change MediaPipePoseTracker.model_path."
+                "Keep pose_landmarker_heavy.task in the models directory or change MediaPipePoseTracker.model_path."
             )
         from mediapipe.tasks import python as mp_tasks
         from mediapipe.tasks.python import vision as mp_vision

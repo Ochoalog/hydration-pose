@@ -5,20 +5,20 @@
 Baseline COCO:
 
 ```powershell
-.\venv\Scripts\python.exe hydration_detector_baseline.py --source 0
+.\venv\Scripts\python.exe src\hydration_detector_baseline.py --source 0
 ```
 
 Fine-tuned:
 
 ```powershell
-.\venv\Scripts\python.exe hydration_detector_finetuned.py --source 0
+.\venv\Scripts\python.exe src\hydration_detector_finetuned.py --source 0
 ```
 
 Para videos gravados, substitua `--source 0` pelo caminho do video. Para execucao sem janela:
 
 ```powershell
-.\venv\Scripts\python.exe hydration_detector_baseline.py --source video.mp4 --no-show
-.\venv\Scripts\python.exe hydration_detector_finetuned.py --source video.mp4 --no-show
+.\venv\Scripts\python.exe src\hydration_detector_baseline.py --source video.mp4 --no-show
+.\venv\Scripts\python.exe src\hydration_detector_finetuned.py --source video.mp4 --no-show
 ```
 
 Os logs padrao sao:
@@ -38,14 +38,14 @@ Execute os dois modelos sobre o mesmo video ou sessao para cada combinacao:
 Use nomes de log especificos por cenario quando necessario:
 
 ```powershell
-.\venv\Scripts\python.exe hydration_detector_baseline.py --source pet_vertical_boa.mp4 --no-show --log logs/baseline_pet_vertical_boa.csv
-.\venv\Scripts\python.exe hydration_detector_finetuned.py --source pet_vertical_boa.mp4 --no-show --log logs/finetuned_pet_vertical_boa.csv
+.\venv\Scripts\python.exe src\hydration_detector_baseline.py --source pet_vertical_boa.mp4 --no-show --log logs/baseline_pet_vertical_boa.csv
+.\venv\Scripts\python.exe src\hydration_detector_finetuned.py --source pet_vertical_boa.mp4 --no-show --log logs/finetuned_pet_vertical_boa.csv
 ```
 
 ## Relatorios
 
 ```powershell
-.\venv\Scripts\python.exe generate_experiment_report.py
+.\venv\Scripts\python.exe src\generate_experiment_report.py
 ```
 
 Saidas:
@@ -75,7 +75,7 @@ Precision, Recall, F1, mAP50 e mAP50-95 exigem ground truth anotado em formato Y
 Com um `dataset.yaml` contendo `val`, execute:
 
 ```powershell
-.\venv\Scripts\python.exe evaluate_yolo_models.py --data dataset.yaml
+.\venv\Scripts\python.exe src\evaluate_yolo_models.py --data dataset.yaml
 ```
 
 Saida:
@@ -84,5 +84,5 @@ Saida:
 
 ## Observacoes de reprodutibilidade
 
-A logica de hidratacao fica centralizada em `hydration_core.py`.
-`hydration_detector_baseline.py` e `hydration_detector_finetuned.py` diferem apenas no peso usado pelo detector de objetos.
+A logica de hidratacao fica centralizada em `src/hydration_core.py`.
+`src/hydration_detector_baseline.py` e `src/hydration_detector_finetuned.py` diferem apenas no peso usado pelo detector de objetos.
